@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Libraries for Image and PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         :root {
             --primary: #0f766e;
@@ -245,6 +248,25 @@
         .btn-copy:hover { background: #0369a1; }
         .btn-reset { background: #f1f5f9; color: var(--danger); border: 1px solid #fecaca; }
         .btn-reset:hover { background: #fee2e2; }
+        .btn-pdf { background: #dc2626; color: #ffffff; }
+        .btn-pdf:hover { background: #b91c1c; }
+        .btn-img { background: #7c3aed; color: #ffffff; }
+        .btn-img:hover { background: #6d28d9; }
+
+        /* Bottom Download Bar */
+        .bottom-download-bar {
+            max-width: 1120px;
+            margin: 10px auto 0;
+            padding: 0 14px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 540px) {
+            .bottom-download-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
 
         /* Printable Slip Preview */
         .slip-wrapper {
@@ -620,6 +642,12 @@
 
     </main>
 
+    <!-- Bottom Download Options (PDF & Image) -->
+    <div class="bottom-download-bar no-print">
+        <button type="button" class="btn btn-pdf" onclick="downloadPDF()">ডাউনলোড পিডিএফ (PDF)</button>
+        <button type="button" class="btn btn-img" onclick="downloadImage()">ডাউনলোড ইমেজ (Image)</button>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast">সফলভাবে কপি হয়েছে!</div>
 
@@ -768,7 +796,51 @@ ${symptoms.length ? symptoms.map(s => '• ' + s).join('\n') : '• কোনো
             document.getElementById('refDate').value = new Date().toISOString().split('T')[0];
             updatePreview();
         });
+
+        // Download as Image (PNG)
+        function downloadImage() {
+            const slip = document.getElementById('printableSlip');
+            if (typeof html2canvas === 'undefined') {
+                showToast('ইন্টারনেট সংযোগ চেক করুন (ইমেজ লাইব্রেরি লোড হয়নি)।');
+                return;
+            }
+            showToast('ইমেজ তৈরি হচ্ছে...');
+            html2canvas(slip, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(canvas => {
+                const link = document.createElement('a');
+                const pName = document.getElementById('patientName').value.trim() || 'patient';
+                link.download = `TB_Referral_${pName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('ইমেজ ডাউনলোড হয়েছে!');
+            }).catch(() => {
+                showToast('ইমেজ তৈরি করা যায়নি।');
+            });
+        }
+
+        // Download as PDF
+        function downloadPDF() {
+            const slip = document.getElementById('printableSlip');
+            if (typeof html2canvas === 'undefined' || !window.jspdf) {
+                showToast('ইন্টারনেট সংযোগ চেক করুন (PDF লাইব্রেরি লোড হয়নি)।');
+                return;
+            }
+            showToast('PDF তৈরি হচ্ছে...');
+            html2canvas(slip, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const margin = 10;
+                const imgWidth = pageWidth - margin * 2;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                pdf.addImage(imgData, 'PNG', margin, margin, imgWidth, imgHeight);
+                const pName = document.getElementById('patientName').value.trim() || 'patient';
+                pdf.save(`TB_Referral_${pName}.pdf`);
+                showToast('PDF ডাউনলোড হয়েছে!');
+            }).catch(() => {
+                showToast('PDF তৈরি করা যায়নি।');
+            });
+        }
     </script>
 </body>
 </html>
-
