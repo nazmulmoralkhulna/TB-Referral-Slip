@@ -1,1035 +1,774 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কমিউনিটি ক্লিনিক সেবাসমূহ</title>
-  <!-- Google Font: Hind Siliguri -->
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-soft: #e6f4f1;
-      --bg: #f4f7f6;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --banner-bg: #fef9e7;
-      --banner-border: #f5e6b3;
-      --banner-icon-bg: #fdecc8;
-      --banner-icon: #d97706;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: 'Hind Siliguri', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 92px 14px;
-    }
-
-    /* Top App Bar */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .top-bar-left h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.2;
-    }
-
-    .top-bar-left p {
-      margin: 3px 0 0 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .top-bar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .icon-circle-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid #d5e6e2;
-      background: #e9f3f1;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .icon-circle-btn:hover,
-    .icon-circle-btn:active {
-      background: #d7ebe7;
-      transform: scale(0.95);
-    }
-
-    /* Expandable Search Bar */
-    .search-wrap {
-      display: none;
-      margin-bottom: 12px;
-      animation: fadeDown 0.2s ease;
-    }
-
-    .search-wrap.open {
-      display: block;
-    }
-
-    .search-input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-input-box svg {
-      position: absolute;
-      left: 12px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 38px 10px 38px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      background: #ffffff;
-      font-size: 0.94rem;
-      color: var(--text);
-      outline: none;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 4px 6px;
-      display: none;
-    }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Horizontal Scrollable Pill Filter Tabs */
-    .pill-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 0 12px 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .pill-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill-btn {
-      flex-shrink: 0;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid #d9e2e0;
-      background: #ffffff;
-      color: #334155;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
-    }
-
-    /* Highlight Banner Card */
-    .banner-card {
-      background: var(--banner-bg);
-      border: 1px solid var(--banner-border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.06);
-    }
-
-    .banner-icon-wrap {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      border-radius: 14px;
-      background: var(--banner-icon-bg);
-      color: var(--banner-icon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 4px;
-    }
-
-    .banner-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .banner-header-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .banner-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .banner-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.3;
-    }
-
-    .banner-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      color: #475569;
-      line-height: 1.45;
-    }
-
-    .carousel-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin: 10px 0 16px 0;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      transition: all 0.2s ease;
-    }
-
-    .dot.active {
-      width: 20px;
-      background: var(--primary);
-    }
-
-    /* Section Headings with Vertical Teal Bar */
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 14px 0 10px 2px;
-    }
-
-    .section-bar {
-      width: 4px;
-      height: 18px;
-      border-radius: 4px;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    /* Service Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 520px) {
-      .services-grid.cols-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .service-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px 10px 14px 10px;
-      border: 1px solid #edf2f0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .service-card:hover {
-      border-color: #b7e2d9;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.1);
-      transform: translateY(-2px);
-    }
-
-    .service-card:active {
-      transform: scale(0.97);
-    }
-
-    .service-icon-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: var(--primary-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-    }
-
-    .service-card-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #1e293b;
-      line-height: 1.3;
-    }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px dashed #cbd5e1;
-      margin-top: 8px;
-    }
-
-    /* Footer */
-    .footer-credit {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #475569;
-    }
-
-    /* Fixed Bottom Navigation Bar */
-    .bottom-nav-wrap {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      padding: 8px 12px 10px 12px;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    .bottom-nav {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 720px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border: 1px solid #e2ebe8;
-      border-radius: 22px;
-      padding: 6px 8px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      border-radius: 16px;
-      padding: 7px 4px 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      color: #475569;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-item.active {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
-
-    /* Fullscreen In-App Viewer (iframe) */
-    .viewer-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 100;
-      flex-direction: column;
-    }
-
-    .viewer-overlay.open {
-      display: flex;
-    }
-
-    .viewer-topbar {
-      background: var(--primary-soft);
-      border-bottom: 1px solid #b7e2d9;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .viewer-back-btn {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .viewer-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      flex: 1;
-      text-align: center;
-      min-width: 120px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .viewer-ext-link {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border: 1px solid #b7e2d9;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .viewer-body {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      background: #ffffff;
-    }
-
-    .viewer-loader {
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.95);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 0.92rem;
-      z-index: 2;
-    }
-
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 3.5px solid #ccfbf1;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .viewer-iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      z-index: 120;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
-      animation: fadeDown 0.2s ease;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .modal-label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .modal-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .modal-input::placeholder {
-      color: #94a3b8;
-      font-style: italic;
-    }
-
-    .modal-input:focus {
-      border-color: var(--primary);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .info-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: #334155;
-      line-height: 1.65;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যক্ষ্মা (TB) সন্দেহভাজন রোগী রেফারেল স্লিপ — ভাগবা কমিউনিটি ক্লিনিক</title>
+    <!-- Google Fonts: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #f0fdfa;
+            --primary-border: #99f6e4;
+            --accent: #16a34a;
+            --danger: #dc2626;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --bg-body: #ecfdf5;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        /* App Header */
+        .app-header {
+            background: linear-gradient(135deg, #0f766e 0%, #15803d 100%);
+            color: #ffffff;
+            padding: 16px 20px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .header-title p {
+            font-size: 0.88rem;
+            color: #d1fae5;
+        }
+
+        .badge-offline {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1120px;
+            margin: 20px auto;
+            padding: 0 14px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 960px) {
+            .container {
+                grid-template-columns: 1.05fr 0.95fr;
+                align-items: start;
+            }
+        }
+
+        /* Form Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid #d1fae5;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 540px) {
+            .form-grid.cols-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-grid.cols-3 {
+                grid-template-columns: 1.4fr 0.8fr 0.8fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #f8fafc;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+        }
+
+        .section-label {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 14px 0 8px;
+            display: block;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .check-item:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-border);
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 540px) {
+            .btn-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-print { background: var(--primary); color: #ffffff; }
+        .btn-print:hover { background: var(--primary-dark); }
+        .btn-wa { background: #16a34a; color: #ffffff; }
+        .btn-wa:hover { background: #15803d; }
+        .btn-copy { background: #0284c7; color: #ffffff; }
+        .btn-copy:hover { background: #0369a1; }
+        .btn-reset { background: #f1f5f9; color: var(--danger); border: 1px solid #fecaca; }
+        .btn-reset:hover { background: #fee2e2; }
+
+        /* Printable Slip Preview */
+        .slip-wrapper {
+            background: #ffffff;
+            border: 2px solid #0f766e;
+            border-radius: 10px;
+            padding: 20px;
+            color: #000000;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .slip-header {
+            text-align: center;
+            border-bottom: 2px solid #0f766e;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .slip-header .gov-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #065f46;
+        }
+
+        .slip-header .clinic-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f766e;
+            margin-top: 2px;
+        }
+
+        .slip-title-bar {
+            background: #0f766e;
+            color: #ffffff;
+            text-align: center;
+            font-size: 0.98rem;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        .slip-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            padding: 6px 10px;
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+            border-radius: 6px;
+        }
+
+        .slip-to-box {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f766e;
+            padding: 8px 10px;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+            background: #f8fafc;
+        }
+
+        .slip-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+        }
+
+        .slip-table td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        .slip-table td.lbl {
+            background: #f1f5f9;
+            font-weight: 600;
+            width: 34%;
+            color: #1e293b;
+        }
+
+        .slip-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+        }
+
+        .slip-box-title {
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 2px;
+        }
+
+        .slip-list {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+        }
+
+        .slip-list li::before {
+            content: "☑ ";
+            color: #0f766e;
+            font-weight: 700;
+        }
+
+        .slip-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 8px;
+            font-size: 0.84rem;
+        }
+
+        .sig-block {
+            text-align: center;
+            flex: 1;
+        }
+
+        .sig-line {
+            border-top: 1px dashed #334155;
+            padding-top: 4px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .sig-sub {
+            font-size: 0.78rem;
+            color: #475569;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            display: none;
+            z-index: 100;
+        }
+
+        /* Clean Print Styles (A4 / Half-A4) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .container {
+                display: block !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .slip-wrapper {
+                border: 2px solid #000000 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 16px !important;
+                page-break-inside: avoid;
+            }
+            .slip-title-bar {
+                background: #0f766e !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .slip-meta,
+            .slip-table td.lbl,
+            .slip-to-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top App Bar -->
-    <header class="top-bar">
-      <div class="top-bar-left">
-        <h1>সেবাসমূহ</h1>
-        <p>কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট • স্বাস্থ্য সেবা বিভাগ</p>
-      </div>
-      <div class="top-bar-actions">
-        <button type="button" class="icon-circle-btn" onclick="toggleSearch()" aria-label="সেবা খুঁজুন" title="খুঁজুন">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-        <button type="button" class="icon-circle-btn" onclick="openSettingsModal()" aria-label="সেটিংস" title="সেটিংস">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
-      </div>
+
+    <!-- Top Header -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="header-title">
+                <h1>যক্ষ্মা (TB) সন্দেহভাজন রোগী রেফারেল স্লিপ</h1>
+                <p>ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা</p>
+            </div>
+            <span class="badge-offline">১০০% অফলাইন রেডি</span>
+        </div>
     </header>
 
-    <!-- Toggleable Search Bar -->
-    <div class="search-wrap" id="searchWrap">
-      <div class="search-input-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="searchInput" class="search-input" placeholder="সেবার নাম লিখে খুঁজুন..." oninput="filterServices()" />
-        <button type="button" id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="মুছুন">×</button>
-      </div>
-    </div>
+    <!-- Main Content -->
+    <main class="container">
 
-    <!-- Horizontal Scrollable Pill Filter Tabs -->
-    <nav class="pill-tabs" aria-label="সেবার ধরন">
-      <button type="button" class="pill-btn active" onclick="setFilter('সবগুলো', this)">সবগুলো</button>
-      <button type="button" class="pill-btn" onclick="setFilter('ক্যালকুলেটর', this)">ক্যালকুলেটর</button>
-      <button type="button" class="pill-btn" onclick="setFilter('ওষুধ ও স্টক', this)">ওষুধ ও স্টক</button>
-      <button type="button" class="pill-btn" onclick="setFilter('নির্দেশিকা', this)">নির্দেশিকা</button>
-    </nav>
+        <!-- Left Side: Input Form -->
+        <section class="card no-print">
+            <div class="card-title">রোগীর তথ্য ও লক্ষণসমূহ পূরণ করুন</div>
 
-    <!-- Highlight Banner Card -->
-    <section class="banner-card" aria-label="পরিচিতি ব্যানার">
-      <div class="banner-icon-wrap">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 11 18-5v12L3 14v-3z"></path>
-          <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
-        </svg>
-      </div>
-      <div class="banner-content">
-        <div class="banner-header-row">
-          <span class="banner-badge">স্মার্ট ক্লিনিক সেবা</span>
-          <span class="banner-title" id="bannerClinicTitle">কমিউনিটি ক্লিনিকের সব ডিজিটাল সেবা এক জায়গায়</span>
-        </div>
-        <p class="banner-desc">ইন্টারনেট বা অফলাইনে সহজেই শিশু পুষ্টি, গর্ভবতী সেবা, মেডিসিন নির্দেশিকা ও স্টক পরিচালনা করুন।</p>
-      </div>
-    </section>
-    <div class="carousel-dots" aria-hidden="true">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-    </div>
+            <div class="form-grid cols-2">
+                <div class="form-group">
+                    <label for="refDate">রেফারেলের তারিখ</label>
+                    <input type="date" id="refDate" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label for="mobileNo">মোবাইল নম্বর</label>
+                    <input type="tel" id="mobileNo" placeholder="01XXXXXXXXX" oninput="updatePreview()">
+                </div>
+            </div>
 
-    <!-- Section 1: Main Services -->
-    <section id="mainServicesSection">
-      <h2 class="section-title"><span class="section-bar"></span>প্রধান সেবাসমূহ</h2>
-      <div class="services-grid" id="mainServicesGrid">
-        <!-- App 1 -->
-        <div
-          class="service-card js-service"
-          data-title="মেডিসিন নির্দেশিকা"
-          data-cats="নির্দেশিকা,ওষুধ ও স্টক"
-          onclick="openViewer('মেডিসিন নির্দেশিকা', 'https://nazmulmoralkhulna.github.io/CC-Medicine-Guide/')"
-        >
-          <div class="service-icon-box">💊</div>
-          <div class="service-card-label">মেডিসিন নির্দেশিকা</div>
-        </div>
+            <div class="form-grid cols-3">
+                <div class="form-group">
+                    <label for="patientName">রোগীর নাম *</label>
+                    <input type="text" id="patientName" placeholder="পূর্ণ নাম লিখুন" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label for="patientAge">বয়স</label>
+                    <input type="text" id="patientAge" placeholder="যেমন: ৪২ বছর" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label for="patientGender">লিঙ্গ</label>
+                    <select id="patientGender" onchange="updatePreview()">
+                        <option value="পুরুষ">পুরুষ</option>
+                        <option value="মহিলা">মহিলা</option>
+                        <option value="অন্যান্য">অন্যান্য</option>
+                    </select>
+                </div>
+            </div>
 
-        <!-- App 2 -->
-        <div
-          class="service-card js-service"
-          data-title="EDD ও ANC ক্যালকুলেটর"
-          data-cats="ক্যালকুলেটর"
-          onclick="openViewer('EDD ও ANC ক্যালকুলেটর', 'https://nazmulmoralkhulna.github.io/EDD-Calculator/')"
-        >
-          <div class="service-icon-box">🤰</div>
-          <div class="service-card-label">EDD ও ANC ক্যালকুলেটর</div>
-        </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label for="guardianName">স্বামী/পিতাঃ</label>
+                <input type="text" id="guardianName" placeholder="স্বামী বা পিতার নাম লিখুন" oninput="updatePreview()">
+            </div>
 
-        <!-- App 3 -->
-        <div
-          class="service-card js-service"
-          data-title="শিশু পুষ্টি (GMP)"
-          data-cats="ক্যালকুলেটর"
-          onclick="openViewer('শিশু পুষ্টি (GMP)', 'https://nazmulmoralkhulna.github.io/GMP-Calculator/')"
-        >
-          <div class="service-icon-box">👶</div>
-          <div class="service-card-label">শিশু পুষ্টি (GMP)</div>
-        </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label for="address">গ্রাম</label>
+                <select id="address" onchange="toggleCustomAddress(); updatePreview();">
+                    <option value="ভাগবা" selected>ভাগবা</option>
+                    <option value="হড্ডা">হড্ডা</option>
+                    <option value="বানিয়াখালী">বানিয়াখালী</option>
+                    <option value="অন্যান্য">অন্যান্য (নিজে লিখুন)</option>
+                </select>
+                <input type="text" id="customAddress" placeholder="গ্রামের নাম লিখুন..." style="display: none; margin-top: 6px;" oninput="updatePreview()">
+            </div>
 
-        <!-- App 4 -->
-        <div
-          class="service-card js-service"
-          data-title="মেডিসিন স্টক লেজার"
-          data-cats="ওষুধ ও স্টক"
-          onclick="openViewer('মেডিসিন স্টক লেজার', 'https://nazmulmoralkhulna.github.io/CC-Medicine-Stock/')"
-        >
-          <div class="service-icon-box">📦</div>
-          <div class="service-card-label">মেডিসিন স্টক লেজার</div>
-        </div>
-      </div>
-      <div class="empty-state" id="emptyState">কোনো সেবা খুঁজে পাওয়া যায়নি।</div>
-    </section>
+            <!-- Suspected TB Symptoms -->
+            <span class="section-label">সম্ভাব্য লক্ষণসমূহ (প্রযোজ্যগুলোতে টিক দিন)</span>
+            <div class="checkbox-group" id="symptomsGroup">
+                <label class="check-item">
+                    <input type="checkbox" value="২ সপ্তাহ বা তার বেশি সময় ধরে একটানা কাশি" onchange="updatePreview()">
+                    <span>২ সপ্তাহ বা তার বেশি সময় ধরে একটানা কাশি</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" value="কাশির সাথে রক্ত যাওয়া" onchange="updatePreview()">
+                    <span>কাশির সাথে রক্ত যাওয়া</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" value="বিকেলের দিকে বা রাতে জ্বর আসা ও শরীর ঘামা" onchange="updatePreview()">
+                    <span>বিকেলের দিকে বা রাতে জ্বর আসা ও শরীর ঘামা</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" value="অকারণে ওজন কমে যাওয়া ও খাবারে অরুচি" onchange="updatePreview()">
+                    <span>অকারণে ওজন কমে যাওয়া ও খাবারে অরুচি</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" value="বুকে ব্যথা বা শ্বাসকষ্ট" onchange="updatePreview()">
+                    <span>বুকে ব্যথা বা শ্বাসকষ্ট</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" value="গলা, বগল বা অন্য কোথাও ব্যথাহীন ফোলা/গ্রন্থি (লিম্ফ নোড)" onchange="updatePreview()">
+                    <span>গলা, বগল বা অন্য কোথাও ব্যথাহীন ফোলা/গ্রন্থি (লিম্ফ নোড)</span>
+                </label>
+            </div>
 
-    <!-- Section 2: Quick Support & Info -->
-    <section id="quickSupportSection">
-      <h2 class="section-title"><span class="section-bar"></span>দ্রুত সহায়তা ও তথ্য</h2>
-      <div class="services-grid cols-3">
-        <div class="service-card" onclick="openSettingsModal()">
-          <div class="service-icon-box">🏥</div>
-          <div class="service-card-label">ক্লিনিকের নাম পরিবর্তন</div>
-        </div>
-        <div class="service-card" onclick="openInfoModal()">
-          <div class="service-icon-box">📋</div>
-          <div class="service-card-label">নির্দেশনা ও MMS তথ্য</div>
-        </div>
-        <div class="service-card" onclick="openCreditModal()">
-          <div class="service-icon-box">👤</div>
-          <div class="service-card-label">প্রস্তুতকারক</div>
-        </div>
-      </div>
-    </section>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label for="notes">পূর্ববর্তী ইতিহাস / মন্তব্য</label>
+                <textarea id="notes" rows="2" placeholder="পূর্বে যক্ষ্মার ওষুধ খেয়েছেন কিনা, ডায়াবেটিস বা অন্যান্য মন্তব্য..." oninput="updatePreview()"></textarea>
+            </div>
 
-    <!-- Footer Credit -->
-    <footer class="footer-credit">
-      প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
-    </footer>
-  </div>
+            <div class="form-group">
+                <label for="chcpInfo">প্রেরণকারী সিএইচসিপি-এর তথ্য</label>
+                <input type="text" id="chcpInfo" value="নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক" oninput="updatePreview()">
+            </div>
 
-  <!-- Fixed Bottom Navigation Bar -->
-  <div class="bottom-nav-wrap">
-    <nav class="bottom-nav" aria-label="নিচের নেভিগেশন">
-      <button type="button" class="nav-item" id="navHome" onclick="handleBottomNav('home')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"></path>
-        </svg>
-        <span>হোম</span>
-      </button>
-      <button type="button" class="nav-item active" id="navServices" onclick="handleBottomNav('services')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-        <span>সেবাসমূহ</span>
-      </button>
-      <button type="button" class="nav-item" id="navInfo" onclick="handleBottomNav('info')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <line x1="12" y1="8" x2="12" y2="8.01"></line>
-          <line x1="12" y1="12" x2="12" y2="16"></line>
-        </svg>
-        <span>তথ্য</span>
-      </button>
-      <button type="button" class="nav-item" id="navSettings" onclick="handleBottomNav('settings')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span>সেটিংস</span>
-      </button>
-    </nav>
-  </div>
+            <!-- Action Buttons -->
+            <div class="btn-row">
+                <button type="button" class="btn btn-print" onclick="window.print()">প্রিন্ট করুন (Print Slip)</button>
+                <button type="button" class="btn btn-wa" onclick="sendToWhatsApp()">WhatsApp-এ পাঠান</button>
+                <button type="button" class="btn btn-copy" onclick="copySummary()">কপি করুন</button>
+                <button type="button" class="btn btn-reset" onclick="resetForm()">নতুন ফরম (Reset)</button>
+            </div>
+        </section>
 
-  <!-- Full-Screen In-App Viewer (iframe) -->
-  <div class="viewer-overlay" id="viewerOverlay" role="dialog" aria-modal="true" aria-label="অ্যাপ ভিউয়ার">
-    <div class="viewer-topbar">
-      <button type="button" class="viewer-back-btn" onclick="closeViewer()">← সেবাসমূহে ফিরুন</button>
-      <div class="viewer-title" id="viewerTitle">—</div>
-      <a href="#" id="viewerExtLink" target="_blank" rel="noopener noreferrer" class="viewer-ext-link">নতুন ট্যাবে খুলুন ↗</a>
-    </div>
-    <div class="viewer-body">
-      <div class="viewer-loader" id="viewerLoader">
-        <div class="spinner"></div>
-        <div>লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
-      </div>
-      <iframe id="viewerIframe" class="viewer-iframe" title="কমিউনিটি ক্লিনিক অ্যাপ" allow="clipboard-write"></iframe>
-    </div>
-  </div>
+        <!-- Right Side: Live Printable Preview -->
+        <section>
+            <div class="slip-wrapper" id="printableSlip">
+                <div class="slip-header">
+                    <div class="clinic-name" id="pvRefCenter" style="font-size: 1.3rem; margin-bottom: 6px;">ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা।</div>
+                    <div class="slip-title-bar">যক্ষ্মা (TB) সন্দেহভাজন রোগী রেফারেল স্লিপ</div>
+                </div>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>ক্লিনিকের নাম সেটিংস</h3>
-        <button type="button" class="modal-close" onclick="closeModal('settingsModal')" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <label class="modal-label" for="clinicNameInput">আপনার কমিউনিটি ক্লিনিকের নাম লিখুন:</label>
-      <input
-        type="text"
-        id="clinicNameInput"
-        class="modal-input"
-        placeholder="যেমন: ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা"
-      />
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" onclick="closeModal('settingsModal')">বাতিল</button>
-        <button type="button" class="btn-primary" onclick="saveClinicName()">সংরক্ষণ করুন</button>
-      </div>
-    </div>
-  </div>
+                <div class="slip-meta">
+                    <div><strong>রেফারেলের তারিখ:</strong> <span id="pvDate">-</span></div>
+                </div>
 
-  <!-- Info & MMS Modal -->
-  <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>নির্দেশনা ও MMS তথ্য</h3>
-        <button type="button" class="modal-close" onclick="closeModal('infoModal')" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <ul class="info-list">
-        <li>গর্ভবতী মায়েদের নিয়মিত ৪টি চেকআপ (ANC) সম্পন্ন করার পরামর্শ দিন।</li>
-        <li><strong>MMS ট্যাবলেট</strong> প্রতিদিন ১টি ভরা পেটে (রাতে হলে ভালো) খান।</li>
-        <li>MMS এবং ক্যালসিয়াম ট্যাবলেট একই সাথে না খেয়ে কমপক্ষে <strong>২ ঘণ্টার বিরতি</strong> দিন।</li>
-        <li>MMS-এর সাথে আলাদা করে আয়রন-ফলিক এসিড (IFA) খাওয়ার প্রয়োজন নেই।</li>
-        <li>কোনো বিপদ চিহ্ন দেখা দিলে দ্রুত উপজেলা স্বাস্থ্য কমপ্লেক্সে রেফার করুন।</li>
-      </ul>
-      <div class="modal-actions" style="margin-top: 14px;">
-        <button type="button" class="btn-primary" onclick="closeModal('infoModal')">ঠিক আছে</button>
-      </div>
-    </div>
-  </div>
+                <table class="slip-table">
+                    <tr>
+                        <td class="lbl">রোগীর নাম</td>
+                        <td id="pvName">..........................................</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">স্বামী/পিতাঃ</td>
+                        <td id="pvGuardian">-</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">বয়স ও লিঙ্গ</td>
+                        <td><span id="pvAge">-</span> / <span id="pvGender">পুরুষ</span></td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">মোবাইল নম্বর</td>
+                        <td id="pvMobile">-</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">ঠিকানা / গ্রাম / ওয়ার্ড</td>
+                        <td id="pvAddress">ভাগবা</td>
+                    </tr>
+                </table>
 
-  <!-- Credit Modal -->
-  <div class="modal-backdrop" id="creditModal" onclick="if(event.target===this) closeModal('creditModal')">
-    <div class="modal-card" style="text-align: center;">
-      <div class="modal-header">
-        <h3>প্রস্তুতকারক</h3>
-        <button type="button" class="modal-close" onclick="closeModal('creditModal')" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <p style="font-size: 1.05rem; font-weight: 700; color: #0f766e; margin: 8px 0 4px 0;">
-        প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
-      </p>
-      <p style="font-size: 0.88rem; color: #64748b; margin: 0 0 14px 0;">
-        কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট • স্বাস্থ্য সেবা বিভাগ
-      </p>
-      <div class="modal-actions" style="justify-content: center;">
-        <button type="button" class="btn-primary" onclick="closeModal('creditModal')">বন্ধ করুন</button>
-      </div>
-    </div>
-  </div>
+                <div class="slip-box">
+                    <div class="slip-box-title">সম্ভাব্য লক্ষণসমূহ:</div>
+                    <ul class="slip-list" id="pvSymptoms">
+                        <li style="color:#64748b; list-style:none;">কোনো লক্ষণ নির্বাচন করা হয়নি</li>
+                    </ul>
+                </div>
 
-  <script>
-    const CLINIC_STORAGE_KEY = 'cc_services_clinic_name';
-    const DEFAULT_BANNER_TITLE = 'কমিউনিটি ক্লিনিকের সব ডিজিটাল সেবা এক জায়গায়';
-    let currentCategory = 'সবগুলো';
+                <div class="slip-box">
+                    <div class="slip-box-title">পূর্ববর্তী ইতিহাস / মন্তব্য:</div>
+                    <div id="pvNotes" style="white-space: pre-line;">প্রযোজ্য নয়</div>
+                </div>
 
-    // Load saved clinic name
-    function loadClinicName() {
-      try {
-        const saved = localStorage.getItem(CLINIC_STORAGE_KEY);
-        const bannerTitle = document.getElementById('bannerClinicTitle');
-        const input = document.getElementById('clinicNameInput');
-        if (saved && saved.trim()) {
-          bannerTitle.textContent = saved.trim();
-          input.value = saved.trim();
-        } else {
-          bannerTitle.textContent = DEFAULT_BANNER_TITLE;
-          input.value = '';
+                <div class="slip-footer">
+                    <div class="sig-block">
+                        <div class="sig-line">গ্রহণকারী মেডিকেল অফিসার / DOTS কর্মী</div>
+                        <div class="sig-sub">স্বাক্ষর ও সিল</div>
+                    </div>
+                    <div class="sig-block">
+                        <div class="sig-line">প্রেরণকারী সিএইচসিপি</div>
+                        <div class="sig-sub" id="pvChcp">নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast">সফলভাবে কপি হয়েছে!</div>
+
+    <script>
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        function toBn(str) {
+            return String(str).replace(/\d/g, d => bnDigits[d]);
         }
-      } catch (e) {}
-    }
 
-    function saveClinicName() {
-      const val = document.getElementById('clinicNameInput').value.trim();
-      try {
-        if (val) {
-          localStorage.setItem(CLINIC_STORAGE_KEY, val);
-        } else {
-          localStorage.removeItem(CLINIC_STORAGE_KEY);
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2500);
         }
-      } catch (e) {}
-      loadClinicName();
-      closeModal('settingsModal');
-    }
 
-    // Search toggle & filtering
-    function toggleSearch() {
-      const wrap = document.getElementById('searchWrap');
-      wrap.classList.toggle('open');
-      if (wrap.classList.contains('open')) {
-        document.getElementById('searchInput').focus();
-      } else {
-        clearSearch();
-      }
-    }
+        function formatDateBn(isoDate) {
+            if (!isoDate) return '-';
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const y = parts[0];
+            const m = parseInt(parts[1], 10) - 1;
+            const d = parseInt(parts[2], 10);
+            return `${toBn(d)} ${months[m]} ${toBn(y)}`;
+        }
 
-    function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      document.getElementById('searchClear').style.display = 'none';
-      filterServices();
-    }
+        function getCheckedSymptoms() {
+            return Array.from(document.querySelectorAll('#symptomsGroup input[type="checkbox"]:checked'))
+                .map(cb => cb.value);
+        }
 
-    function setFilter(category, btnEl) {
-      currentCategory = category;
-      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      filterServices();
-    }
+        function toggleCustomAddress() {
+            const addrSelect = document.getElementById('address');
+            const customInput = document.getElementById('customAddress');
+            if (addrSelect.value === 'অন্যান্য') {
+                customInput.style.display = 'block';
+                customInput.focus();
+            } else {
+                customInput.style.display = 'none';
+            }
+        }
 
-    function filterServices() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      document.getElementById('searchClear').style.display = q ? 'block' : 'none';
+        function getAddressValue() {
+            const addrVal = document.getElementById('address').value;
+            if (addrVal === 'অন্যান্য') {
+                return document.getElementById('customAddress').value.trim() || '-';
+            }
+            return addrVal || '-';
+        }
 
-      const cards = document.querySelectorAll('.js-service');
-      let visibleCount = 0;
+        function updatePreview() {
+            document.getElementById('pvDate').textContent = formatDateBn(document.getElementById('refDate').value);
+            document.getElementById('pvName').textContent = document.getElementById('patientName').value.trim() || '..........................................';
+            document.getElementById('pvGuardian').textContent = document.getElementById('guardianName').value.trim() || '-';
+            document.getElementById('pvAge').textContent = document.getElementById('patientAge').value.trim() || '-';
+            document.getElementById('pvGender').textContent = document.getElementById('patientGender').value;
+            document.getElementById('pvMobile').textContent = document.getElementById('mobileNo').value.trim() || '-';
+            document.getElementById('pvAddress').textContent = getAddressValue();
+            document.getElementById('pvNotes').textContent = document.getElementById('notes').value.trim() || 'প্রযোজ্য নয়';
+            document.getElementById('pvChcp').textContent = document.getElementById('chcpInfo').value.trim() || 'নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক';
 
-      cards.forEach(card => {
-        const title = (card.getAttribute('data-title') || '').toLowerCase();
-        const cats = (card.getAttribute('data-cats') || '').split(',');
-        const matchCat = currentCategory === 'সবগুলো' || cats.includes(currentCategory);
-        const matchQuery = !q || title.includes(q);
-        const show = matchCat && matchQuery;
-        card.style.display = show ? 'flex' : 'none';
-        if (show) visibleCount++;
-      });
+            const symptoms = getCheckedSymptoms();
+            const symUl = document.getElementById('pvSymptoms');
+            if (symptoms.length === 0) {
+                symUl.innerHTML = '<li style="color:#64748b; list-style:none;">কোনো লক্ষণ নির্বাচন করা হয়নি</li>';
+            } else {
+                symUl.innerHTML = symptoms.map(s => `<li>${s}</li>`).join('');
+            }
+        }
 
-      document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
-    }
+        function buildSummaryText() {
+            const refDate = formatDateBn(document.getElementById('refDate').value);
+            const name = document.getElementById('patientName').value.trim() || '-';
+            const guardian = document.getElementById('guardianName').value.trim() || '-';
+            const age = document.getElementById('patientAge').value.trim() || '-';
+            const gender = document.getElementById('patientGender').value;
+            const mobile = document.getElementById('mobileNo').value.trim() || '-';
+            const address = getAddressValue();
+            const notes = document.getElementById('notes').value.trim() || 'প্রযোজ্য নয়';
+            const chcp = document.getElementById('chcpInfo').value.trim() || 'নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক';
+            const symptoms = getCheckedSymptoms();
 
-    // Full-screen iframe viewer
-    const viewerOverlay = document.getElementById('viewerOverlay');
-    const viewerIframe = document.getElementById('viewerIframe');
-    const viewerLoader = document.getElementById('viewerLoader');
+            return `*যক্ষ্মা (TB) সন্দেহভাজন রোগী রেফারেল স্লিপ*
+ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা
+তারিখ: ${refDate}
+--------------------------------
+রোগীর নাম: ${name}
+স্বামী/পিতাঃ ${guardian}
+বয়স ও লিঙ্গ: ${age} / ${gender}
+মোবাইল: ${mobile}
+ঠিকানা: ${address}
+--------------------------------
+*সম্ভাব্য লক্ষণসমূহ:*
+${symptoms.length ? symptoms.map(s => '• ' + s).join('\n') : '• কোনো লক্ষণ নির্বাচন করা হয়নি'}
 
-    function openViewer(title, url) {
-      document.getElementById('viewerTitle').textContent = title;
-      document.getElementById('viewerExtLink').href = url;
-      viewerLoader.style.display = 'flex';
-      viewerOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      viewerIframe.src = url;
-    }
+*পূর্ববর্তী ইতিহাস / মন্তব্য:* ${notes}
+--------------------------------
+প্রেরণকারী: ${chcp}`;
+        }
 
-    function closeViewer() {
-      viewerOverlay.classList.remove('open');
-      document.body.style.overflow = '';
-      viewerIframe.src = 'about:blank';
-      viewerLoader.style.display = 'none';
-    }
+        function copySummary() {
+            const text = buildSummaryText();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('রেফারেল স্লিপের তথ্য কপি হয়েছে!');
+            } catch (e) {
+                showToast('কপি করা যায়নি, আবার চেষ্টা করুন।');
+            }
+            document.body.removeChild(ta);
+        }
 
-    viewerIframe.addEventListener('load', () => {
-      if (viewerIframe.src && viewerIframe.src !== 'about:blank') {
-        viewerLoader.style.display = 'none';
-      }
-    });
+        function sendToWhatsApp() {
+            const text = buildSummaryText();
+            copySummary();
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
 
-    // Modals
-    function openSettingsModal() {
-      loadClinicName();
-      document.getElementById('settingsModal').classList.add('open');
-    }
+        function resetForm() {
+            document.getElementById('refDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('patientName').value = '';
+            document.getElementById('guardianName').value = '';
+            document.getElementById('patientAge').value = '';
+            document.getElementById('patientGender').value = 'পুরুষ';
+            document.getElementById('mobileNo').value = '';
+            document.getElementById('address').value = 'ভাগবা';
+            document.getElementById('customAddress').value = '';
+            document.getElementById('customAddress').style.display = 'none';
+            document.getElementById('notes').value = '';
+            document.getElementById('chcpInfo').value = 'নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক';
+            document.querySelectorAll('#symptomsGroup input[type="checkbox"]').forEach(cb => cb.checked = false);
+            updatePreview();
+            showToast('ফরমটি রিসেট করা হয়েছে।');
+        }
 
-    function openInfoModal() {
-      document.getElementById('infoModal').classList.add('open');
-    }
-
-    function openCreditModal() {
-      document.getElementById('creditModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    // Bottom Navigation
-    function handleBottomNav(tab) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      if (tab === 'home') {
-        document.getElementById('navHome').classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (tab === 'services') {
-        document.getElementById('navServices').classList.add('active');
-        document.getElementById('mainServicesSection').scrollIntoView({ behavior: 'smooth' });
-      } else if (tab === 'info') {
-        document.getElementById('navInfo').classList.add('active');
-        openInfoModal();
-      } else if (tab === 'settings') {
-        document.getElementById('navSettings').classList.add('active');
-        openSettingsModal();
-      }
-    }
-
-    // Initialize
-    loadClinicName();
-  </script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('refDate').value = new Date().toISOString().split('T')[0];
+            updatePreview();
+        });
+    </script>
 </body>
 </html>
+
